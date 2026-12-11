@@ -1,0 +1,10 @@
+entries with HIP in file 1022
+used 949 obliquity 23.710751100983625
+total 411.18 ecl 345.91 eq 352.73 diff -6.82
+boot sd 2.29 same-sign 0.998
+|b|<30 616 ecl 196.42 eq 203.29 diff -6.87 sd 1.39
+|b|>=30 333 ecl 138.61 eq 136.66 diff +1.95 sd 1.94
+Ptolemy 23:51:20 eq resid 356.40
+23:40 eq resid 352.35
+median abs dev: lon 0.301 lat 0.242 ra 0.294 dec 0.237 ratio 1.242 dec/0.088 2.69
+ecl product sin2eta coef +0.0018 se 0.0135 ; expected if dec sd 0.130: +0.1873 ; 13.7 se

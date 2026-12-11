@@ -15,7 +15,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Ptolemy's star catalogue: the periodic errors are simpler in ecliptic coordinates near the ecliptic}
+\title[Almagest errors in two frames]{Ptolemy's star catalogue: the periodic errors are simpler in ecliptic coordinates near the ecliptic}
 \author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
 \address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
 % BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
@@ -23,20 +23,90 @@
 % END release-stamp
 
 \begin{document}
-
 \begin{abstract}
+We compare the positional errors of the star catalogue of the \emph{Almagest} in the ecliptic and in the equatorial frame of Hipparchus's epoch with one error model fitted in both frames.  For 949 securely identified stars, with the catalogue longitudes reduced by $2^\circ40'$ to epoch $-128$ and compared with Hipparcos positions carried to that epoch, the total squared error is $411.2$~deg$^2$.  A constant and a first harmonic for each error component (in longitude for the ecliptic pair, in right ascension for the equatorial pair; six parameters in each frame) leave $345.9$~deg$^2$ in the ecliptic frame and $352.7$~deg$^2$ in the equatorial frame.  The difference, $-6.8$~deg$^2$ (bootstrap standard deviation $2.3$; same sign in $99.8$ per cent of resamples), comes entirely from the $616$ stars within $30^\circ$ of the ecliptic ($-6.9$, s.d.\ $1.4$); for the $333$ stars beyond, the difference is $+2.0$ (s.d.\ $1.9$).  Converting the catalogue back to equatorial coordinates with Ptolemy's obliquity does not make the equatorial description simpler.  The catalogue's median absolute declination error, $0.237^\circ$, is $2.7$ times the $0.088^\circ$ reported for the declinations quoted in Hipparchus's \emph{Commentary}, and the error components show no sign of the anisotropy that converted precise declinations would leave.  That the errors point to an instrument or procedure working in ecliptic coordinates has been argued before from plots (Pickering, Shevchenko); Duke argues for equatorial measurement followed by analog conversion.  We did not find a quantitative comparison of one error model in both frames in the literature we read.  Hoffmann's book-length error analysis of 2017 was not available to us.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Question and result}
+
+The star catalogue of the \emph{Almagest} gives ecliptic longitudes and latitudes.  Whether the positions were measured in that frame, or measured in equatorial coordinates and converted, has been argued for a long time.  Duke \cite{DukeDIO} proposes that ``Someone, perhaps Hipparchus, measured a fairly complete star catalog in equatorial coordinates''.  He also proposes that ``Analog computation was used to convert most of the catalog to ecliptical coordinates''.  Pickering \cite{Pickering} and Shevchenko \cite{Shevchenko} conclude from the errors that the instrument worked in ecliptic coordinates.
+
+If an error was introduced in one frame, it should have a simple description in that frame and a more complicated one in the other.  We test this with the simplest periodic model: a constant plus a first harmonic, fitted in each frame to the two components of each star's error.
+
+\begin{theorem}[empirical]\label{thm:main}
+For the 949 stars of Section~\ref{sec:data}, constants plus first harmonics leave $345.91$~deg$^2$ of squared error in the ecliptic frame and $352.73$~deg$^2$ in the equatorial frame, out of $411.18$~deg$^2$.  The difference of $-6.82$~deg$^2$ (bootstrap s.d.\ $2.29$) comes from stars with $|\beta|<30^\circ$, where it is $-6.87$ (s.d.\ $1.39$, $616$ stars).  For $|\beta|\ge30^\circ$ it is $+1.95$ (s.d.\ $1.94$, $333$ stars).
+\end{theorem}
+
+``Simpler'' means here, and nowhere more broadly, that less is left over after six parameters of this form.
+
+\section{Data and error components}\label{sec:data}
+
+\emph{Catalogue.}  We use the catalogue of Ptolemy in the edition of Verbunt and van Gent \cite{VvG}, as distributed by CDS (J/A+A/544/A31).  Their identifications with Hipparcos stars were used as given.  We keep entries whose identification flag is 1 or 2.  Positions are taken from the Hipparcos main catalogue \cite{HIP} for stars with $V<7$, and 1022 entries have a Hipparcos match in that file.  Each Hipparcos position is carried from epoch 1991.25 to $-128$ with linear proper motion.  It is then precessed with the IAU~2006 angles of Capitaine et al.\ \cite{P03}, which give an obliquity of $23.7108^\circ$ at $-128$.
+
+\emph{Errors.}  Each catalogue longitude is reduced by $2^\circ40'$.  The catalogue position is converted to a unit vector with the obliquity of $-128$, and the true position is subtracted.  We project the difference on the local east and north directions of the ecliptic frame, giving components $\epsilon_\lambda$ (longitude error times $\cos\beta$) and $\epsilon_\beta$.  We also project it on the east and north directions of the equatorial frame, giving $\epsilon_\alpha$ (times $\cos\delta$) and $\epsilon_\delta$.  The two pairs are related by a rotation through the angle $\eta$ between the two norths at the star, so the total squared error is the same in both frames.  We exclude stars with a component more than $1.5^\circ$ from its median, which leaves 949 stars.
+
+\emph{Model.}  In the ecliptic frame, $\epsilon_\lambda$ and $\epsilon_\beta$ are each fitted by $c_0+c_1\cos\lambda+c_2\sin\lambda$, with $\lambda$ the true longitude.  In the equatorial frame, $\epsilon_\alpha$ and $\epsilon_\delta$ are fitted by the same form in right ascension.  Each frame therefore has six parameters, and the statistic is the residual sum of squares.  Standard deviations come from 2000 bootstrap resamples of stars (1000 for the subsets).  Constellation groups share errors, so the bootstrap understates the spread.
+
+\section{Results}
+
+\begin{table}[h]
+\begin{tabular}{lrrrr}
+\toprule
+stars & $n$ & ecliptic & equatorial & difference (s.d.)\\
+\midrule
+all & 949 & 345.91 & 352.73 & $-6.82$ (2.29)\\
+$|\beta|<30^\circ$ & 616 & 196.42 & 203.29 & $-6.87$ (1.39)\\
+$|\beta|\ge30^\circ$ & 333 & 138.61 & 136.66 & $+1.95$ (1.94)\\
+\bottomrule
+\end{tabular}
+\caption{Residual squared error (deg$^2$) after a constant and a first harmonic per component.  Total squared error of all 949 stars: $411.18$~deg$^2$.}
+\end{table}
+
+\emph{Wrong obliquity.}  Suppose the catalogue had been converted from equatorial measurements with Ptolemy's obliquity $23^\circ51'20''$.  Converting back with that value should then expose a simpler equatorial pattern.  It does not: the equatorial residual becomes $356.40$, larger than the $352.73$ obtained with the true obliquity.  With $23^\circ40'$ it is $352.35$.
+
+\emph{Precision of the declinations.}  Hoffmann \cite{Hoffmann2018} reports that the declinations Hipparchus quotes in the \emph{Commentary} have a median deviation of $0.088^\circ$ and are much more precise than his right ascensions.  The median absolute deviations of the catalogue's errors are $0.301^\circ$ and $0.242^\circ$ in longitude and latitude, and $0.294^\circ$ and $0.237^\circ$ in right ascension and declination.  The declination figure is $2.7$ times Hoffmann's.
+
+If the catalogue were precise equatorial data converted to ecliptic coordinates, its errors would be nearly independent in the equatorial frame and would have very unequal variances there.  The product $\epsilon_\lambda\epsilon_\beta$ would then vary as $\sin2\eta$, with coefficient $(\operatorname{var}\epsilon_\alpha-\operatorname{var}\epsilon_\delta)/2$.  A declination standard deviation of $0.130^\circ$ ($1.4826\times0.088^\circ$) with the rest of the variance in right ascension gives a coefficient of $+0.187$.  The measured coefficient is $+0.002$ (bootstrap s.e.\ $0.013$), which is $13.7$ standard errors away.
+
+\section{What this does and does not show}
+
+The periodic error of the catalogue is described better in ecliptic coordinates, and only for stars near the ecliptic.  Whatever produced it acted in ecliptic coordinates on those stars.  Several mechanisms fit that: an ecliptic instrument, zodiacal reference stars carrying a solar-theory error, or an analog conversion on a globe whose ecliptic circle was misplaced.  Our test does not separate them.  It is evidence against a numerical conversion of equatorial measurements with a wrong obliquity.  Away from the ecliptic, neither frame is simpler.
+
+Evans \cite{Evans87} cautions that a sum of sinusoids does not decompose uniquely.  He also notes that errors from positioning an instrument ``are more conveniently expressed in terms of equatorial than ecliptic coordinates''.  The comparison here is restricted to first harmonics in $\lambda$ and in $\alpha$, and a richer model could change the ranking.
+
+\section{Relation to earlier work}
+
+\begin{itemize}
+\item That the longitude errors are periodic in longitude is old: Peters and Knobel, as given by Evans \cite{Evans87}, ``$\Delta B = 0^\circ.31\cos(\lambda+63^\circ)$''.
+\item Pickering \cite{Pickering} plots northern-star longitude errors against longitude and finds a gap that disappears when errors are plotted against right ascension.  He concludes that ``the instrument was an ecliptic astrolabe''.  This is a visual test of a blind spot, not a fit of a periodic error in both frames.
+\item Shevchenko \cite{Shevchenko} concludes, from random errors, that both catalogues he studies used ``the same type of instrument, operating in ecliptic coordinates''.
+\item Graßhoff \cite{Grasshoff} plots the deviations ``both in the ecliptical and the equatorial coordinate system'' but gives no statistic comparing them.
+\item Duke \cite{DukeDIO} plots random errors in both frames.  He argues for equatorial measurement followed by analog conversion and rules out purely trigonometric conversion; Section~4 agrees with him on that point.  Our declination comparison does not fit his link between the catalogue and the \emph{Commentary}.  If the catalogue were the \emph{Commentary}'s equatorial data converted, it should inherit the \emph{Commentary}'s precision in declination.  His scenario of conversion on a globe is not excluded here.  He notes that direct ecliptic measurement ``would give coordinate errors that were statistically uncorrelated with the equatorial coordinate errors''; the frame test of Theorem~\ref{thm:main} bears on that point quantitatively.
+\item S.~M.~Hoffmann, \emph{Hipparchs Himmelsglobus} (2017), contains an extensive error analysis.  We could not obtain it, and it may contain a comparison of this kind.  Rawlins (DIO 4.1, 1994) and Kalashnikov, Nosovsky and Fomenko (1993) were also not read.
+\end{itemize}
+
+\section{Reproduction}
+
+All figures are printed by \texttt{code/frames.py} from the two data files in \texttt{code/data/}, and its output is in \texttt{code/frames.out}.  The analysis was first carried out in a separate working note with Lieske precession; that version gives $345.96$, $352.74$ and $-6.78$, and the subsets agree to $0.05$~deg$^2$.
+
 
 \section*{Provenance}
 This work was carried out in the Tarab AI lab; the experiment was designed and
 operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
 are due to Claude.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{P03} N.~Capitaine, P.~T.~Wallace, J.~Chapront, \emph{Expressions for IAU 2000 precession quantities}, Astron.\ Astrophys.\ 412 (2003) 567--586.
+\bibitem{DukeDIO} D.~Duke, \emph{The measurement method of the Almagest stars}, DIO 12 (2002) \S3, 35--50.
+\bibitem{Evans87} J.~Evans, \emph{On the origin of the Ptolemaic star catalogue: Part 2}, J.\ Hist.\ Astron.\ 18 (1987) 233--278.
+\bibitem{HIP} ESA, \emph{The Hipparcos and Tycho Catalogues}, ESA SP-1200 (1997); CDS I/239.
+\bibitem{Grasshoff} G.~Graßhoff, \emph{The History of Ptolemy's Star Catalogue}, Springer, New York, 1990.
+\bibitem{Hoffmann2018} S.~M.~Hoffmann, \emph{The genesis of Hipparchus' celestial globe}, Mediterranean Archaeology and Archaeometry 18 (2018) no.~4, 281--287, doi:10.5281/zenodo.1477980; arXiv:2006.07186.
+\bibitem{Pickering} K.~A.~Pickering, \emph{The instruments used by Hipparchos}, DIO 12 (2002) \S4, 51--58.
+\bibitem{Shevchenko} M.~Shevchenko, \emph{An analysis of errors in the star catalogues of Ptolemy and Ulugh Beg}, J.\ Hist.\ Astron.\ 21 (1990) 187--201.
+\bibitem{VvG} F.~Verbunt, R.~H.~van Gent, \emph{The star catalogues of Ptolemaios and Ulugh Beg}, Astron.\ Astrophys.\ 544 (2012) A31.
 \end{thebibliography}
 
 \end{document}

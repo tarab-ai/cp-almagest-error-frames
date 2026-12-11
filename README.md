@@ -1,6 +1,6 @@
 # Ptolemy's star catalogue: the periodic errors are simpler in ecliptic coordinates near the ecliptic
 
-One-paragraph statement of the problem and the main results.
+The star catalogue of the Almagest has a periodic error. We fit one error model, a constant plus a first harmonic per component, in both the ecliptic and the equatorial frame of epoch -128. For 949 stars compared with Hipparcos, the ecliptic frame leaves 345.9 deg² and the equatorial frame 352.7 deg², out of 411.2. The difference of -6.8 (bootstrap s.d. 2.3) comes entirely from stars within 30° of the ecliptic. The catalogue's declinations are 2.7 times less precise than those Hipparchus quotes in the Commentary. That the instrument or procedure was ecliptic has been argued qualitatively before (Pickering 2002, Shevchenko 1990). Duke (DIO 12, 2002) argues for equatorial measurement followed by analog conversion; our test agrees with him against trigonometric conversion and does not exclude conversion on a globe. We found no earlier quantitative test of this kind. Hoffmann's 2017 book was not available to us.
 
 - `paper/`: the paper (`paper.tex`, `paper.pdf`) and its `README.md` (sources, additions, checks, prior-work search).
 - `code/`: programs and their outputs. Compile C into `code/bin/` (ignored by git).
