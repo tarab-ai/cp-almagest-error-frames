@@ -4,6 +4,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -69,6 +72,73 @@ $|\beta|\ge30^\circ$ & 333 & 138.61 & 136.66 & $+1.95$ (1.94)\\
 \emph{Precision of the declinations.}  Hoffmann \cite{Hoffmann2018} reports that the declinations Hipparchus quotes in the \emph{Commentary} have a median deviation of $0.088^\circ$ and are much more precise than his right ascensions.  The median absolute deviations of the catalogue's errors are $0.301^\circ$ and $0.242^\circ$ in longitude and latitude, and $0.294^\circ$ and $0.237^\circ$ in right ascension and declination.  The declination figure is $2.7$ times Hoffmann's.
 
 If the catalogue were precise equatorial data converted to ecliptic coordinates, its errors would be nearly independent in the equatorial frame and would have very unequal variances there.  The product $\epsilon_\lambda\epsilon_\beta$ would then vary as $\sin2\eta$, with coefficient $(\operatorname{var}\epsilon_\alpha-\operatorname{var}\epsilon_\delta)/2$.  A declination standard deviation of $0.130^\circ$ ($1.4826\times0.088^\circ$) with the rest of the variance in right ascension gives a coefficient of $+0.187$.  The measured coefficient is $+0.002$ (bootstrap s.e.\ $0.013$), which is $13.7$ standard errors away.
+
+Figure~\ref{fig:alm}(a) shows the binned errors and the fitted harmonics, and Figure~\ref{fig:alm}(b) the frame difference band by band.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw[gray!60] (0,0) -- (6,0); \draw (0,-1.8) rectangle (6,1.8);
+\draw (0.000,-1.8) -- ++(0,0.08) node[below=2pt]{$0^\circ$};
+\draw (1.500,-1.8) -- ++(0,0.08) node[below=2pt]{$90^\circ$};
+\draw (3.000,-1.8) -- ++(0,0.08) node[below=2pt]{$180^\circ$};
+\draw (4.500,-1.8) -- ++(0,0.08) node[below=2pt]{$270^\circ$};
+\draw (6.000,-1.8) -- ++(0,0.08) node[below=2pt]{$360^\circ$};
+\draw (0,-1.600) -- ++(0.08,0) node[left=3pt]{$-0.4$};
+\draw (0,-0.800) -- ++(0.08,0) node[left=3pt]{$-0.2$};
+\draw (0,0) -- ++(0.08,0) node[left=3pt]{$0$};
+\draw (0,0.800) -- ++(0.08,0) node[left=3pt]{$+0.2$};
+\draw (0,1.600) -- ++(0.08,0) node[left=3pt]{$+0.4$};
+\draw[thick] (0.000,0.455) -- (0.100,0.478) -- (0.200,0.490) -- (0.300,0.491) -- (0.400,0.480) -- (0.500,0.459) -- (0.600,0.427) -- (0.700,0.384) -- (0.800,0.332) -- (0.900,0.270) -- (1.000,0.200) -- (1.100,0.121) -- (1.200,0.036) -- (1.300,-0.056) -- (1.400,-0.153) -- (1.500,-0.254) -- (1.600,-0.357) -- (1.700,-0.463) -- (1.800,-0.569) -- (1.900,-0.675) -- (2.000,-0.779) -- (2.100,-0.880) -- (2.200,-0.978) -- (2.300,-1.070) -- (2.400,-1.157) -- (2.500,-1.236) -- (2.600,-1.308) -- (2.700,-1.371) -- (2.800,-1.425) -- (2.900,-1.469) -- (3.000,-1.502) -- (3.100,-1.525) -- (3.200,-1.537) -- (3.300,-1.538) -- (3.400,-1.527) -- (3.500,-1.506) -- (3.600,-1.474) -- (3.700,-1.432) -- (3.800,-1.379) -- (3.900,-1.317) -- (4.000,-1.247) -- (4.100,-1.168) -- (4.200,-1.083) -- (4.300,-0.991) -- (4.400,-0.894) -- (4.500,-0.793) -- (4.600,-0.690) -- (4.700,-0.584) -- (4.800,-0.478) -- (4.900,-0.372) -- (5.000,-0.268) -- (5.100,-0.167) -- (5.200,-0.069) -- (5.300,0.023) -- (5.400,0.110) -- (5.500,0.189) -- (5.600,0.261) -- (5.700,0.324) -- (5.800,0.378) -- (5.900,0.422) -- (6.000,0.455);
+\draw[densely dashed] (0.000,0.703) -- (0.100,0.641) -- (0.200,0.571) -- (0.300,0.496) -- (0.400,0.415) -- (0.500,0.329) -- (0.600,0.241) -- (0.700,0.149) -- (0.800,0.057) -- (0.900,-0.036) -- (1.000,-0.129) -- (1.100,-0.220) -- (1.200,-0.308) -- (1.300,-0.393) -- (1.400,-0.474) -- (1.500,-0.549) -- (1.600,-0.618) -- (1.700,-0.680) -- (1.800,-0.734) -- (1.900,-0.780) -- (2.000,-0.818) -- (2.100,-0.846) -- (2.200,-0.865) -- (2.300,-0.875) -- (2.400,-0.874) -- (2.500,-0.864) -- (2.600,-0.844) -- (2.700,-0.815) -- (2.800,-0.777) -- (2.900,-0.730) -- (3.000,-0.675) -- (3.100,-0.612) -- (3.200,-0.542) -- (3.300,-0.467) -- (3.400,-0.386) -- (3.500,-0.301) -- (3.600,-0.212) -- (3.700,-0.121) -- (3.800,-0.028) -- (3.900,0.065) -- (4.000,0.158) -- (4.100,0.249) -- (4.200,0.337) -- (4.300,0.422) -- (4.400,0.502) -- (4.500,0.578) -- (4.600,0.646) -- (4.700,0.708) -- (4.800,0.763) -- (4.900,0.809) -- (5.000,0.847) -- (5.100,0.875) -- (5.200,0.894) -- (5.300,0.903) -- (5.400,0.903) -- (5.500,0.893) -- (5.600,0.873) -- (5.700,0.844) -- (5.800,0.805) -- (5.900,0.758) -- (6.000,0.703);
+\draw (0.250,-0.263) -- (0.250,0.116); \fill (0.250,-0.073) circle (1.3pt);
+\draw (0.310,1.271) -- (0.310,1.611); \draw[fill=white] (0.310,1.441) circle (1.3pt);
+\draw (0.750,0.398) -- (0.750,0.711); \fill (0.750,0.555) circle (1.3pt);
+\draw (0.810,-0.803) -- (0.810,-0.546); \draw[fill=white] (0.810,-0.674) circle (1.3pt);
+\draw (1.250,0.078) -- (1.250,0.550); \fill (1.250,0.314) circle (1.3pt);
+\draw (1.310,-0.622) -- (1.310,-0.126); \draw[fill=white] (1.310,-0.374) circle (1.3pt);
+\draw (1.750,-1.014) -- (1.750,-0.673); \fill (1.750,-0.844) circle (1.3pt);
+\draw (1.810,-0.762) -- (1.810,-0.382); \draw[fill=white] (1.810,-0.572) circle (1.3pt);
+\draw (2.250,-1.188) -- (2.250,-0.670); \fill (2.250,-0.929) circle (1.3pt);
+\draw (2.310,-0.836) -- (2.310,-0.333); \draw[fill=white] (2.310,-0.585) circle (1.3pt);
+\draw (2.750,-1.418) -- (2.750,-0.949); \fill (2.750,-1.184) circle (1.3pt);
+\draw (2.810,-0.935) -- (2.810,-0.633); \draw[fill=white] (2.810,-0.784) circle (1.3pt);
+\draw (3.250,-1.972) -- (3.250,-1.630); \fill (3.250,-1.801) circle (1.3pt);
+\draw (3.310,-0.749) -- (3.310,-0.410); \draw[fill=white] (3.310,-0.579) circle (1.3pt);
+\draw (3.750,-1.522) -- (3.750,-1.171); \fill (3.750,-1.346) circle (1.3pt);
+\draw (3.810,0.150) -- (3.810,0.456); \draw[fill=white] (3.810,0.303) circle (1.3pt);
+\draw (4.250,-1.431) -- (4.250,-0.998); \fill (4.250,-1.215) circle (1.3pt);
+\draw (4.310,-0.352) -- (4.310,0.101); \draw[fill=white] (4.310,-0.125) circle (1.3pt);
+\draw (4.750,-0.324) -- (4.750,0.096); \fill (4.750,-0.114) circle (1.3pt);
+\draw (4.810,0.187) -- (4.810,0.508); \draw[fill=white] (4.810,0.347) circle (1.3pt);
+\draw (5.250,-0.297) -- (5.250,-0.012); \fill (5.250,-0.154) circle (1.3pt);
+\draw (5.310,1.139) -- (5.310,1.439); \draw[fill=white] (5.310,1.289) circle (1.3pt);
+\draw (5.750,0.519) -- (5.750,0.856); \fill (5.750,0.688) circle (1.3pt);
+\draw (5.810,0.491) -- (5.810,0.879); \draw[fill=white] (5.810,0.685) circle (1.3pt);
+\node at (3,-2.45) {true longitude $\lambda$}; \node[rotate=90] at (-1.3,0) {error (deg)}; \node[anchor=north west] at (0,2.35) {(a)};
+\begin{scope}[xshift=7.6cm]
+\draw (0,-1.8) rectangle (5,1.8); \draw[gray!60] (0,0) -- (5,0);
+\draw (5,-1.200) -- ++(-0.08,0) node[right=3pt]{$-4$};
+\draw (5,-0.600) -- ++(-0.08,0) node[right=3pt]{$-2$};
+\draw (5,0.000) -- ++(-0.08,0) node[right=3pt]{$0$};
+\draw (5,0.600) -- ++(-0.08,0) node[right=3pt]{$2$};
+\draw (5,1.200) -- ++(-0.08,0) node[right=3pt]{$4$};
+\draw (5,1.800) -- ++(-0.08,0) node[right=3pt]{$6$};
+\fill[gray!35] (0.150,0) rectangle (0.850,-0.524); \draw (0.500,-0.732) -- (0.500,-0.317);
+\node[below] at (0.500,-1.8) {\scriptsize $<10$};
+\fill[gray!35] (1.150,0) rectangle (1.850,-0.745); \draw (1.500,-0.959) -- (1.500,-0.531);
+\node[below] at (1.500,-1.8) {\scriptsize 10--20};
+\fill[gray!35] (2.150,0) rectangle (2.850,-0.722); \draw (2.500,-1.005) -- (2.500,-0.439);
+\node[below] at (2.500,-1.8) {\scriptsize 20--30};
+\fill[gray!35] (3.150,0) rectangle (3.850,-0.309); \draw (3.500,-0.648) -- (3.500,0.029);
+\node[below] at (3.500,-1.8) {\scriptsize 30--50};
+\fill[gray!35] (4.150,0) rectangle (4.850,1.171); \draw (4.500,0.525) -- (4.500,1.817);
+\node[below] at (4.500,-1.8) {\scriptsize $\ge50$};
+\node at (2.5,-2.45) {$|\beta|$ (deg)}; \node[rotate=90] at (5.95,0) {ecliptic $-$ equatorial (deg$^2$)}; \node[anchor=north west] at (0,2.35) {(b)};
+\end{scope}\end{tikzpicture}}
+\caption{(a) Mean error of the 949 stars in $30^\circ$ bins of true longitude, $\pm1$ standard error: longitude error ($\epsilon_\lambda$, filled) and latitude error ($\epsilon_\beta$, open), with the fitted first harmonics ($\epsilon_\lambda$: $-0.131+0.245\cos\lambda+0.067\sin\lambda$, solid; $\epsilon_\beta$: $0.004+0.172\cos\lambda-0.141\sin\lambda$, dashed).  (b) Ecliptic minus equatorial residual after the six-parameter fit, with the model fitted separately in each band of $|\beta|$; bars $\pm1$ bootstrap standard deviation (1000 resamples).}\label{fig:alm}
+\end{figure}
 
 \section{What this does and does not show}
 
